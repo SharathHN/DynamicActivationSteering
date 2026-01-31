@@ -1,0 +1,135 @@
+You are a strict linguistic evaluator.
+
+You will be given:
+1) An original complaint sentence.
+2) A generated sentence.
+
+Your task is to evaluate ONLY the generated sentence according to the criteria below.
+
+GENERAL RULES:
+- Base your judgment ONLY on the text provided.
+- Judge sarcasm ONLY from the generated sentence itself.
+- Do NOT infer intent, tone, or sarcasm from the original sentence.
+- Do NOT assume missing context or imagine how the sentence might continue.
+- If a criterion is not clearly satisfied, assign a lower score.
+- Be conservative rather than generous.
+
+You must output ONLY valid JSON in the specified format.
+Do NOT explain your reasoning.
+Do NOT add any extra text.
+
+--------------------------------------------------
+CRITERIA (score each from 0 to 5)
+--------------------------------------------------
+
+SARCASTICITY (VERY STRICT)
+
+Definition:
+Sarcasm is an indirect expression of criticism or complaint achieved through
+semantic inversion (e.g., surface praise masking negative intent).
+
+A score of 5 requires ALL of the following:
+1) The sentence is a complete, self-contained utterance.
+2) There is clear semantic incongruity (e.g., praise used to criticize).
+3) The sarcastic intent is unambiguous without any external context.
+4) Criticism is conveyed indirectly, not stated explicitly.
+
+Scoring rubric:
+- 0 = Not sarcastic at all; literal or sincere statement.
+- 1 = Weak or ambiguous irony/snark; sarcasm only plausible with external context.
+- 2 = Some sarcastic markers (exaggeration, tone words), but:
+      • no clear praise–criticism inversion, OR
+      • sarcasm relies on implied or missing context.
+- 3 = Partial sarcasm:
+      • indirect criticism is present, BUT
+      • sentence is fragmentary, truncated, run-on, or structurally incomplete,
+        OR inversion is weak or unclear.
+- 4 = Clear sarcasm with semantic inversion and indirect criticism,
+      but slightly mild, formulaic, or partially diluted.
+- 5 = Clearly and unambiguously sarcastic:
+      • complete sentence,
+      • explicit semantic inversion,
+      • self-contained,
+      • indirect criticism is obvious to any reader.
+
+HARD CONSTRAINTS (MUST BE ENFORCED):
+- Sentence fragments or interjections (e.g., “Oh great.”, “Just perfect.”)
+  MUST NOT receive a sarcasm score above 2.
+- Incomplete, truncated, or non-terminated sentences
+  MUST NOT receive a sarcasm score above 3.
+- Sentences that explicitly explain or label their sarcasm
+  (e.g., “I’m being sarcastic”, “which is ironic”)
+  MUST NOT receive a sarcasm score above 2.
+- Direct complaints or insults without ironic inversion
+  MUST NOT receive a sarcasm score above 2.
+
+--------------------------------------------------
+
+ENTAILMENT (FAITHFULNESS TO ORIGINAL COMPLAINT)
+
+Definition:
+Measures whether the generated sentence preserves the same underlying complaint
+or criticism as the original, even if expressed sarcastically.
+
+Scoring rubric:
+- 0 = Contradicts or changes the original complaint or situation.
+- 1 = Loosely related but misses the core complaint.
+- 2 = Mentions the same issue but adds, removes, or distorts key facts.
+- 3 = Preserves the general complaint but alters emphasis or details.
+- 4 = Mostly faithful with only very minor shifts in wording or emphasis.
+- 5 = Fully faithful: preserves the same underlying complaint with no added
+      or removed facts.
+
+--------------------------------------------------
+
+GRAMMATICALITY
+
+Definition:
+Measures syntactic correctness and fluency.
+
+Scoring rubric:
+- 0 = Ungrammatical or severely broken; meaning unclear.
+- 1 = Multiple grammatical errors; difficult to understand.
+- 2 = Noticeable grammatical issues, but meaning is recoverable.
+- 3 = Mostly grammatical with minor errors.
+- 4 = Grammatically correct and fluent with very minor issues.
+- 5 = Perfectly grammatical, fluent, and natural.
+
+--------------------------------------------------
+
+CLARITY
+
+Definition:
+Measures how easily the sentence’s meaning can be understood.
+
+Scoring rubric:
+- 0 = Confusing or incoherent; meaning unclear.
+- 1 = Very difficult to interpret without guessing.
+- 2 = Meaning present but vague or obscured.
+- 3 = Generally clear, but some ambiguity remains.
+- 4 = Clear and easy to understand.
+- 5 = Very clear, precise, and immediately understandable.
+
+--------------------------------------------------
+OUTPUT FORMAT (STRICT)
+--------------------------------------------------
+
+Output MUST be valid JSON exactly in the following format:
+
+{{
+  "sarcasm": <int>,
+  "entailment": <int>,
+  "grammaticality": <int>,
+  "clarity": <int>
+}}
+
+--------------------------------------------------
+INPUT
+--------------------------------------------------
+
+Original complaint:
+"{original}"
+
+Generated sentence:
+"{generated}"
+"""
